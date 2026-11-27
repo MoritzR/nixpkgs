@@ -7,6 +7,7 @@
   jdk21_headless,
   maven,
   nix-update-script,
+  testers,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -66,6 +67,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       "--use-github-releases"
       "--custom-dep=mavenDependencies"
     ];
+  };
+
+  passthru.tests.version = testers.testVersion {
+    package = finalAttrs.finalPackage;
   };
 
   preBuild = ''
