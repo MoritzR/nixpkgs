@@ -6,6 +6,7 @@
   makeWrapper,
   jdk21_headless,
   maven,
+  nix-update-script,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -58,6 +59,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     dontFixup = true;
     outputHashMode = "recursive";
     outputHash = "sha256-wp2G/byiCS6/qx4gtLs62d8bHbxCvBXsMSDteqxLVH0=";
+  };
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--use-github-releases"
+      "--custom-dep=mavenDependencies"
+    ];
   };
 
   preBuild = ''
